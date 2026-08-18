@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ribbon — PDF Read-Aloud</title>
+<meta name="description" content="Load a PDF, mark your place, and let it read to you while you work." />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#12151C" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <button class="icon-btn hidden" id="backBtn" aria-label="Back to library">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="brand" id="brandLabel"><span>Ribbon</span><span class="tick">·</span></div>
+    <div class="doc-title hidden" id="docTitle"></div>
+  </header>
+
+  <!-- LIBRARY -->
+  <section class="screen active" id="screen-library">
+    <div class="library-hero">
+      <div class="ribbon-decor" aria-hidden="true"></div>
+      <h1>Read it later, out loud, wherever you left off.</h1>
+      <p>Load a PDF, pick a voice, and study by ear while you work. Your page and place are saved on this device.</p>
+      <button class="btn-primary" id="addPdfBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add a PDF
+      </button>
+      <input type="file" id="fileInput" accept="application/pdf" class="hidden" />
+    </div>
+
+    <div>
+      <div class="section-label">Your library</div>
+      <div class="doc-list" id="docList"></div>
+    </div>
+  </section>
+
+  <!-- READER -->
+  <section class="screen" id="screen-reader">
+    <div class="page-stage" id="pageStage">
+      <div class="stage-empty" id="stageEmpty">Loading page…</div>
+      <canvas id="pdfCanvas" class="hidden"></canvas>
+      <div class="ribbon-seek" id="ribbonSeek" aria-label="Seek by page">
+        <div class="track">
+          <div class="fill" id="seekFill"></div>
+          <div class="handle" id="seekHandle" tabindex="0" role="slider" aria-valuemin="1" aria-label="Page position"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption-bar" id="captionBar">Open a PDF to start listening.</div>
+
+    <div class="transport">
+      <div class="page-readout">
+        <span id="pageReadout">— / —</span>
+        <span class="saved" id="savedIndicator">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          place saved
+        </span>
+      </div>
+
+      <div class="transport-main">
+        <button class="transport-btn small" id="prevSentBtn" aria-label="Previous sentence">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20L9 12l10-8v16z"/><path d="M5 19V5"/></svg>
+        </button>
+        <button class="transport-btn play" id="playBtn" aria-label="Play">
+          <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" viewBox="0 0 24 24" class="hidden"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <button class="transport-btn small" id="nextSentBtn" aria-label="Next sentence">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg>
+        </button>
+      </div>
+
+      <div class="transport-sub">
+        <div class="speed-control" aria-label="Playback speed">
+          <button id="speedDown" aria-label="Decrease speed">–</button>
+          <span class="speed-val" id="speedVal">1.0×</span>
+          <button id="speedUp" aria-label="Increase speed">+</button>
+        </div>
+        <div class="voice-select-wrap">
+          <select id="voiceSelect" aria-label="Voice"></select>
+        </div>
+        <label class="wake-toggle">
+          <input type="checkbox" id="wakeToggle" />
+          keep screen on
+        </label>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="banner" id="bgBanner">
+  <button class="dismiss" id="bannerDismiss" aria-label="Dismiss">×</button>
+  <strong>About background playback:</strong> on desktop, Ribbon keeps reading when you switch to another window. On phones, most browsers pause speech when the app is backgrounded or the screen locks — this is an OS restriction on speech synthesis, not something a web app can override. Keeping the screen on (toggle below) is the most reliable way to listen while multitasking on mobile.
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
